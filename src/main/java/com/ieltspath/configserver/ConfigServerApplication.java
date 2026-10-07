@@ -1,4 +1,4 @@
-package com.group01.configserver;
+package com.ieltspath.configserver;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
