@@ -1,5 +1,7 @@
 # Config Server
 
+Repo này được gắn vào [backend](https://github.com/hieult-dev/backend) bằng git submodule, tại `infra/config-server`. POM cha và thư viện dùng chung nằm ở backend, nên build và test chạy từ thư mục gốc của backend.
+
 `config-server` là service cấu hình tập trung của hệ thống. Các service như gateway, eureka và user-service sẽ lấy cấu hình từ đây khi khởi động.
 
 ## Vai trò
