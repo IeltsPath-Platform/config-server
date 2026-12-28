@@ -1,3 +1,6 @@
+server:
+  port: ${SERVER_PORT:8085}
+
 spring:
   data:
     redis:
@@ -119,10 +122,6 @@ springdoc:
     - /api/users/**
 
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,refresh,prometheus
   endpoint:
     health:
       probes:
