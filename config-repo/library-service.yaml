@@ -1,3 +1,6 @@
+server:
+  port: ${SERVER_PORT:8081}
+
 spring:
   datasource:
     url: ${LIBRARY_DB_URL:jdbc:postgresql://localhost:5440/library_db}
@@ -73,6 +76,8 @@ app:
           - "/api/content/vocabulary/sets/{id:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}}/words"
 
 library:
+  srs:
+    intervals-days: [1, 2, 4, 8, 16]
   # Daily reminder to learners who have saved words due for review; Notification turns it into an inbox notice.
   review-due:
     enabled: ${LIBRARY_REVIEW_DUE_ENABLED:true}
@@ -120,10 +125,6 @@ springdoc:
     - /api/learning-support/video-dictation/**
 
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,refresh,prometheus
   endpoint:
     health:
       probes:

@@ -1,3 +1,6 @@
+server:
+  port: ${SERVER_PORT:8090}
+
 spring:
   task:
     scheduling:
@@ -30,7 +33,7 @@ resilience4j:
     instances:
       # Above what the workers can ask for at once: one call per essay (worker.concurrency) and four per Speaking grading
       # (speaking-worker.concurrency x 4). The workers are what limits the calls, this only stops a mistake.
-      llm: { max-concurrent-calls: 40, max-wait-duration: 0 }
+      llm: { max-concurrent-calls: 40 }
 
 grading:
   content:
@@ -182,10 +185,6 @@ springdoc:
     - /api/grading/**
 
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,refresh,prometheus
   endpoint:
     health:
       probes:

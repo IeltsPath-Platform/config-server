@@ -1,3 +1,6 @@
+server:
+  port: ${SERVER_PORT:8087}
+
 spring:
   data:
     redis:
@@ -54,10 +57,6 @@ springdoc:
     - /api/games/**
 
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,refresh,prometheus
   endpoint:
     health:
       probes:

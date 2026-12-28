@@ -1,3 +1,6 @@
+server:
+  port: ${SERVER_PORT:8084}
+
 spring:
   datasource:
     url: ${ACCESS_DB_URL:jdbc:postgresql://localhost:5440/access_db}
@@ -33,6 +36,7 @@ spring:
 
 access:
   points:
+    daily-earn-limit: ${ACCESS_POINTS_DAILY_EARN_LIMIT:20}
     # The most points one wallet may hold; refunds may go above it.
     max-balance: ${ACCESS_POINTS_MAX_BALANCE:1000}
     reconciliation:
@@ -79,10 +83,6 @@ springdoc:
     - /api/access/**
 
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,refresh,prometheus
   endpoint:
     health:
       probes:
